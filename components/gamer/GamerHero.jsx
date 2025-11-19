@@ -51,14 +51,14 @@ export default function GamerHero({ onShowTrailer }) {
         <div className="relative h-96 bg-neutral-900">
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="w-5/6 h-72 rounded-xl bg-neutral-800 shadow-xl flex items-center justify-center">
-{/*                 <video
+                <video
                   src='/videos/game-play.mp4'
                   controls
                   autoPlay
                   className="max-w-full max-h-[80vh] rounded-lg shadow-2xl"
                 >
                   Tu navegador no soporta el elemento de video.
-                </video> */}
+                </video>
             </div>
           </div>
         </div>
