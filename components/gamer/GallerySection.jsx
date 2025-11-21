@@ -37,6 +37,11 @@ export default function GallerySection() {
       type: 'image',
       src: mapImage,
       alt: 'Mapa del Mundo'
+    },
+    { 
+      type: 'video',
+      src: 'https://drive.google.com/file/d/16BnTkiUzq8SUOJJr7BbfeRexoKoDpsPl/preview',
+      alt: 'Mapa del Mundo'
     }
   ];
 
@@ -84,12 +89,25 @@ export default function GallerySection() {
             onClick={() => openModal(i)}
             className="group relative aspect-video rounded-xl bg-neutral-900 border border-neutral-800 overflow-hidden cursor-pointer hover:border-neutral-600 transition-all duration-300 hover:scale-105"
           >
-            <Image
-              src={item.src}
-              alt={item.alt}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-              placeholder="blur"
-            />
+              { item.type === 'image'?
+                ( 
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
+                    width={1920}
+                    height={1080}
+                  />
+                ) : (
+                  <iframe
+                    src={item.src}
+                    width="100%"
+                    height="600"
+                    allow="autoplay; encrypted-media"
+                    class="max-w-full max-h-[80vh] rounded-lg shadow-2xl"
+                  ></iframe>
+                )
+            }
             
             {/* Indicador de video */}
             {item.type === 'video' && (
@@ -143,15 +161,25 @@ export default function GallerySection() {
             className="max-w-6xl max-h-[90vh] w-full flex flex-col items-center"
             onClick={(e) => e.stopPropagation()}
           >
-            (
-              <Image
-                src={mediaItems[selectedIndex].src}
-                alt={mediaItems[selectedIndex].alt}
-                className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
-                width={1920}
-                height={1080}
-              />
-            ) 
+          { mediaItems[selectedIndex].type === 'image'?
+                ( 
+                  <Image
+                    src={mediaItems[selectedIndex].src}
+                    alt={mediaItems[selectedIndex].alt}
+                    className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
+                    width={1920}
+                    height={1080}
+                  />
+                ) : (
+                  <iframe
+                    src={mediaItems[selectedIndex].src}
+                    width="100%"
+                    height="600"
+                    allow="autoplay; encrypted-media"
+                    class="max-w-full max-h-[80vh] rounded-lg shadow-2xl"
+                  ></iframe>
+                )
+            }
             {/* Título y contador */}
             <div className="mt-6 text-center">
               <p className="text-white text-xl font-semibold mb-2">

@@ -15,15 +15,17 @@ export default function GamerHero({ onShowTrailer }) {
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 mb-8">
-          <motion.button
-            onClick={() => alert('Descarga iniciada (placeholder)')}
+          <motion.a
+            href="https://drive.google.com/uc?export=download&id=155RhDxlrRPfWjgkVg3lgZrOx99u0Yfhm"
+            download
             className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-neutral-100 text-neutral-900 font-bold hover:bg-neutral-200 transition"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
             <Download size={20} />
             <span>Descargar Ahora</span>
-          </motion.button>
+          </motion.a>
+
           
           <motion.button
             onClick={onShowTrailer}
@@ -37,7 +39,7 @@ export default function GamerHero({ onShowTrailer }) {
         </div>
 
         <div className="space-y-2 text-sm text-neutral-500">
-          <div>Plataformas: PC • Xbox • PlayStation • Mobile</div>
+          <div>Plataformas: PC</div>
           <div>Estado: Early Access</div>
         </div>
       </motion.div>
@@ -51,14 +53,14 @@ export default function GamerHero({ onShowTrailer }) {
         <div className="relative h-96 bg-neutral-900">
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="w-5/6 h-72 rounded-xl bg-neutral-800 shadow-xl flex items-center justify-center">
-                <video
-                  src='/videos/game-play.mp4'
-                  controls
-                  autoPlay
-                  className="max-w-full max-h-[80vh] rounded-lg shadow-2xl"
-                >
-                  Tu navegador no soporta el elemento de video.
-                </video>
+              <iframe
+                src="https://drive.google.com/file/d/1dmCaqOmfgSJ9j-WKOJ9Lw6iz7HHG9WlG/preview"
+                width="100%"
+                height="600"
+                allow="autoplay; encrypted-media"
+                class="max-w-full max-h-[80vh] rounded-lg shadow-2xl"
+              ></iframe>
+
             </div>
           </div>
         </div>
